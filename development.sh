@@ -24,7 +24,7 @@ function install_setup_git() {
 
 	echo "Configuring Git"
 	git config --global user.name "Maruf Bepary"
-	git config --global user.email "bepary71@gmail.com"
+	git config --global user.email "maruf.h.bepary@gmail.com"
 	git config --global core.autocrlf input
 }
 
@@ -40,7 +40,7 @@ function install_developer_tools() {
 function configure_git_ssh() {
 	title "Configuring SSH Keys for GitHub"
 
-	echo && echo && echo | ssh-keygen -t ed25519 -C "bepary71@gmail.com"
+	echo && echo && echo | ssh-keygen -t ed25519 -C "maruf.h.bepary@gmail.com"
 	eval "$(ssh-agent -s)"
 	ssh-add ~/.ssh/id_ed25519
 	cat ~/.ssh/id_ed25519.pub
@@ -51,15 +51,7 @@ function configure_git_ssh() {
 function install_jdk() {
 	title "Instaling Java Development Environment"
 
-	sudo dnf install java-21-openjdk-devel -y
-}
-
-# Installs Maven project manager for Java.
-function install_java_maven() {
-	title "Installing Maven Project Manager for Java"
-
-	package=("maven")
-	install_native_apps "${package[@]}"
+	sudo dnf install java-25-openjdk-devel -y
 }
 
 # Installs Pip package manager for Python.
@@ -71,11 +63,21 @@ function install_python_pip() {
 	install_native_apps "${package[@]}"
 }
 
-# Installs Poetry Project Manager for Python.
-function install_python_poetry() {
-	title "Installing Poetry Project Manager for Python"
+# Installs Pipx package manager for Python.
+# Source: https://pipx.pypa.io/latest/how-to/install-pipx.html
+function install_python_pipx() {
+	title "Installing Pipx"
 
-	pipx install poetry -y
+	package=("pipx")
+	install_native_apps "${package[@]}"
+}
+
+# Installs UV package manager for Python.
+# Source: hhttps://pipx.pypa.io/latest/how-to/install-pipx.html
+function install_python_uv() {
+	title "Installing UV"
+
+	pipx install uv
 }
 
 # Installs PyEnv for Python version management.

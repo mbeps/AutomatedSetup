@@ -4,21 +4,6 @@
 
 source "./dependencies.sh"
 
-# Updates and upgrades packages in the system.
-function update_upgrade() {
-	title "Update & Upgrade"
-
-	sudo dnf update -y
-	sudo dnf upgrade -y
-}
-
-# Opmisises DNF package manager performance.
-# Increases the number of parallel downloads.
-function optimise_dnf() {
-	title "Opmise DNF"
-
-	echo 'max_parallel_downloads=20' | sudo tee -a /etc/dnf/dnf.conf # Max download
-}
 
 # Enables RPM Fusion repositories for added packages and apps.
 # Enables free (Open Source) catalogue.
